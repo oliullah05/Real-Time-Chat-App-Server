@@ -1,5 +1,5 @@
 import { Conversation } from "../../../../prisma/generated/client";
-import { io } from "../../../app";
+import { io, sendMessageToUser } from "../../../app";
 import ApiError from "../../errors/apiError";
 // import ApiError from "../../errors/apiError";
 import prisma from "../../shared/prisma";
@@ -419,7 +419,7 @@ const updateConversationThenSlientlyCreateMessage = async (payload: {
   fileName?: string,
   fileSize?: string
 }, userId: string) => {
-  io.emit("sendMessage", payload.lastMessage); 
+  // sendMessageToUser(userId, payload.lastMessage);
 
   // check is conversation exits 
 
