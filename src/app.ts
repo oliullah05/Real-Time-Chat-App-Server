@@ -23,72 +23,77 @@ export const io = new Server(server, {
 
 // Socket connection
 io.on("connection", (socket) => {
-    console.log("User connected:", socket.id);
+  console.log("Socket connected:", socket.id);
 
-    // Join room using userId
-    socket.on("joinHisRoom", (userId: string) => {
-        socket.join(userId);
-        console.log(`User ${userId} joined room ${userId}`);
-    });
+  socket.on("registerUser", async (userId: string) => {
+    socket.join(userId)
+    try {
+      // Join all rooms (conversationId) for this user
+      const userConversations = await prisma.conversationUsers.findMany({
+        where: { userId },
+        select: { conversationId: true },
+      });
+
+      const conversationIds = userConversations.map((c) => c.conversationId);
+      conversationIds.forEach((id) => socket.join(id));
+      console.log(`User ${userId} joined ${conversationIds.length} rooms`);
+
+      // Optional: Fetch missed messages
+      const missedMessages = await prisma.message.findMany({
+        where: {
+          conversationId: { in: conversationIds },
+          createdAt: {
+            gte: new Date(Date.now() - 1000 * 10), // last 10 seconds
+          },
+        },
+        orderBy: { createdAt: "asc" },
+      });
+
+      socket.emit("missedMessages", missedMessages);
+    } catch (error) {
+      console.error("Failed to join rooms or fetch messages", error);
+    }
+  });
+
+  // Handle message sending
+socket.on("sendMessage", async (data) => {
+  const { message, senderId, conversationId, lastMessageType } = data;
+
+  // Save to DB (optional - uncomment)
+  // await prisma.message.create({ data: { message, senderId, conversationId, type: lastMessageType } });
+
+  // Emit to others in the room (not sender)
+  socket.to(conversationId).emit("sendMessage", {
+    message,
+    senderId,
+    conversationId,
+    lastMessageType,
+  });
+});
 
 
+  // Handle typing event
+  socket.on("typing", ({ conversationId, userId }) => {
+    socket.to(conversationId).emit("typing", { userId, conversationId });
+  });
 
-    // Set user active
-    socket.on("setActiveUser", async ({ userId }) => {
-        // console.log({ userId: userId });
-        // await  prisma.user.update({
-        //     where:{
-        //         id:userId
-        //     },
-        //     data:{
-        //         isActive:true
-        //     }
-        //   })
+  // Handle stop typing event
+  socket.on("stopTyping", ({ conversationId, userId }) => {
+    socket.to(conversationId).emit("stopTyping", { userId, conversationId });
+  });
 
 
+  socket.on("userDisconnected", async (userId: string) => {
+    // Optionally mark user inactive
+    // await prisma.user.update({
+    //   where: { id: userId },
+    //   data: { isActive: false },
+    // });
+  });
 
-    });
-
-
-    socket.on("sendMessage", ({ message, receiverId, conversationId, lastMessageType, senderId }) => {
-
-        io.to(receiverId).emit("sendMessage", {
-            message,
-            from: socket.id,
-            conversationId,
-            lastMessageType,
-            senderId
-        });
-    });
-
-
-    socket.on("userDisconnected", async (userId: string) => {
-        // console.log({ DisconnectionuserId: userId });
-        // try {
-        //   await prisma.user.update({
-        //     where: { id: userId },
-        //     data: { isActive: false },
-        //   });
-        //   console.log(`User ${userId} set to inactive`);
-        // } catch (error) {
-        //   console.error("Failed to update user status:", error);
-        // }
-
-    });
-
-    // Optional: cleanup on disconnect
-    socket.on("disconnect", () => {
-        // await  prisma.user.update({
-        //     where:{
-        //         id:userId
-        //     },
-        //     data:{
-        //         isActive:false
-        //     }
-        //   })
-        // do update isActive=False here
-        // console.log("User disconnected", socket.id);
-    });
+  socket.on("disconnect", () => {
+    console.log("Socket disconnected:", socket.id);
+  });
 });
 
 // Helper function to send message to specific user
