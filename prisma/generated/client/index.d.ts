@@ -1254,6 +1254,7 @@ export namespace Prisma {
     profilePhoto: string | null
     password: string | null
     role: $Enums.UserRole | null
+    isActive: boolean | null
     isDeleted: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1266,6 +1267,7 @@ export namespace Prisma {
     profilePhoto: string | null
     password: string | null
     role: $Enums.UserRole | null
+    isActive: boolean | null
     isDeleted: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1278,6 +1280,7 @@ export namespace Prisma {
     profilePhoto: number
     password: number
     role: number
+    isActive: number
     isDeleted: number
     createdAt: number
     updatedAt: number
@@ -1292,6 +1295,7 @@ export namespace Prisma {
     profilePhoto?: true
     password?: true
     role?: true
+    isActive?: true
     isDeleted?: true
     createdAt?: true
     updatedAt?: true
@@ -1304,6 +1308,7 @@ export namespace Prisma {
     profilePhoto?: true
     password?: true
     role?: true
+    isActive?: true
     isDeleted?: true
     createdAt?: true
     updatedAt?: true
@@ -1316,6 +1321,7 @@ export namespace Prisma {
     profilePhoto?: true
     password?: true
     role?: true
+    isActive?: true
     isDeleted?: true
     createdAt?: true
     updatedAt?: true
@@ -1401,6 +1407,7 @@ export namespace Prisma {
     profilePhoto: string | null
     password: string
     role: $Enums.UserRole
+    isActive: boolean
     isDeleted: boolean
     createdAt: Date
     updatedAt: Date
@@ -1430,6 +1437,7 @@ export namespace Prisma {
     profilePhoto?: boolean
     password?: boolean
     role?: boolean
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1445,6 +1453,7 @@ export namespace Prisma {
     profilePhoto?: boolean
     password?: boolean
     role?: boolean
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -1470,6 +1479,7 @@ export namespace Prisma {
       profilePhoto: string | null
       password: string
       role: $Enums.UserRole
+      isActive: boolean
       isDeleted: boolean
       createdAt: Date
       updatedAt: Date
@@ -1876,6 +1886,7 @@ export namespace Prisma {
     readonly profilePhoto: FieldRef<"User", 'String'>
     readonly password: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
+    readonly isActive: FieldRef<"User", 'Boolean'>
     readonly isDeleted: FieldRef<"User", 'Boolean'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -5159,6 +5170,7 @@ export namespace Prisma {
     profilePhoto: 'profilePhoto',
     password: 'password',
     role: 'role',
+    isActive: 'isActive',
     isDeleted: 'isDeleted',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -5326,6 +5338,7 @@ export namespace Prisma {
     profilePhoto?: StringNullableFilter<"User"> | string | null
     password?: StringFilter<"User"> | string
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
+    isActive?: BoolFilter<"User"> | boolean
     isDeleted?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -5340,6 +5353,7 @@ export namespace Prisma {
     profilePhoto?: SortOrderInput | SortOrder
     password?: SortOrder
     role?: SortOrder
+    isActive?: SortOrder
     isDeleted?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -5357,6 +5371,7 @@ export namespace Prisma {
     profilePhoto?: StringNullableFilter<"User"> | string | null
     password?: StringFilter<"User"> | string
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
+    isActive?: BoolFilter<"User"> | boolean
     isDeleted?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -5371,6 +5386,7 @@ export namespace Prisma {
     profilePhoto?: SortOrderInput | SortOrder
     password?: SortOrder
     role?: SortOrder
+    isActive?: SortOrder
     isDeleted?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -5389,6 +5405,7 @@ export namespace Prisma {
     profilePhoto?: StringNullableWithAggregatesFilter<"User"> | string | null
     password?: StringWithAggregatesFilter<"User"> | string
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+    isActive?: BoolWithAggregatesFilter<"User"> | boolean
     isDeleted?: BoolWithAggregatesFilter<"User"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -5611,6 +5628,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -5625,6 +5643,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -5639,6 +5658,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5653,6 +5673,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5667,6 +5688,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -5679,6 +5701,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5691,6 +5714,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6003,6 +6027,7 @@ export namespace Prisma {
     profilePhoto?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    isActive?: SortOrder
     isDeleted?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -6015,6 +6040,7 @@ export namespace Prisma {
     profilePhoto?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    isActive?: SortOrder
     isDeleted?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -6027,6 +6053,7 @@ export namespace Prisma {
     profilePhoto?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    isActive?: SortOrder
     isDeleted?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -6828,6 +6855,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6841,6 +6869,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6903,6 +6932,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6916,6 +6946,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7001,6 +7032,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7014,6 +7046,7 @@ export namespace Prisma {
     profilePhoto?: string | null
     password: string
     role?: $Enums.UserRole
+    isActive?: boolean
     isDeleted?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7082,6 +7115,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7095,6 +7129,7 @@ export namespace Prisma {
     profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
     password?: StringFieldUpdateOperationsInput | string
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     isDeleted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

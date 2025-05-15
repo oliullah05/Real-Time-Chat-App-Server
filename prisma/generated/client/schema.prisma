@@ -21,6 +21,7 @@ model User {
   profilePhoto String?
   password     String
   role         UserRole @default(user)
+  isActive     Boolean  @default(false)
   isDeleted    Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

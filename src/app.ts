@@ -1,10 +1,11 @@
+import cookieParser from 'cookie-parser';
 import cors from "cors";
 import express, { Application, Request, Response } from "express";
-import globalErrorHandler from "./app/middlewars/globalErrorHandler";
-import router from "./app/route";
-import cookieParser from 'cookie-parser';
 import { createServer } from "http";
 import { Server } from "socket.io";
+import globalErrorHandler from "./app/middlewars/globalErrorHandler";
+import router from "./app/route";
+import prisma from './app/shared/prisma';
 
 const app: Application = express();
 const server = createServer(app);
@@ -18,58 +19,82 @@ export const io = new Server(server, {
     }
 });
 
-// Active users array
-let activeUsers: {
-    userId: string,
-    socketId: string,
-    userInfo: { id: string }
-}[] = [];
+
 
 // Socket connection
 io.on("connection", (socket) => {
     console.log("User connected:", socket.id);
 
     // Join room using userId
-    socket.on("joinRoom", (userId: string) => {
+    socket.on("joinHisRoom", (userId: string) => {
         socket.join(userId);
         console.log(`User ${userId} joined room ${userId}`);
     });
 
-    // Register user in active users list
-    socket.on("setActiveUsers", (user) => {
-        const checkUser = activeUsers.some(u => u.userId === user.userId);
-        if (!checkUser) {
-            activeUsers.push(user);
-            console.log("Active Users:", activeUsers);
-            io.emit("seeActiveUsers", activeUsers);
-        }
+
+
+    // Set user active
+    socket.on("setActiveUser", async ({ userId }) => {
+        // console.log({ userId: userId });
+        // await  prisma.user.update({
+        //     where:{
+        //         id:userId
+        //     },
+        //     data:{
+        //         isActive:true
+        //     }
+        //   })
+
+
+
     });
 
 
-  socket.on("sendMessage", ({ message, receiverId,conversationId,lastMessageType,senderId }) => {
-    console.log(`Sending message to ${receiverId}:`, message);
-    io.to(receiverId).emit("sendMessage", {
-      message,
-      from: socket.id,
-      conversationId,
-      lastMessageType,
-      senderId
-    });
-  });
+    socket.on("sendMessage", ({ message, receiverId, conversationId, lastMessageType, senderId }) => {
 
+        io.to(receiverId).emit("sendMessage", {
+            message,
+            from: socket.id,
+            conversationId,
+            lastMessageType,
+            senderId
+        });
+    });
+
+
+    socket.on("userDisconnected", async (userId: string) => {
+        // console.log({ DisconnectionuserId: userId });
+        // try {
+        //   await prisma.user.update({
+        //     where: { id: userId },
+        //     data: { isActive: false },
+        //   });
+        //   console.log(`User ${userId} set to inactive`);
+        // } catch (error) {
+        //   console.error("Failed to update user status:", error);
+        // }
+
+    });
 
     // Optional: cleanup on disconnect
     socket.on("disconnect", () => {
-        activeUsers = activeUsers.filter(u => u.socketId !== socket.id);
-        console.log("User disconnected", socket.id);
-        io.emit("seeActiveUsers", activeUsers);
+        // await  prisma.user.update({
+        //     where:{
+        //         id:userId
+        //     },
+        //     data:{
+        //         isActive:false
+        //     }
+        //   })
+        // do update isActive=False here
+        // console.log("User disconnected", socket.id);
     });
 });
 
 // Helper function to send message to specific user
-export const sendMessageToUser = (userId: string, message: string) => {
-    io.to(userId).emit("sendMessage", message);
-};
+// export const sendMessageToUser = (userId: string, message: string) => {
+//     io.to(userId).emit("sendMessage", message);
+// };
 
 // Middleware
 app.use(cors());
@@ -95,7 +120,7 @@ app.post("/api/message", (req: Request, res: Response) => {
         });
     }
 
-    sendMessageToUser(userId, message);
+    // sendMessageToUser(userId, message);
     res.status(200).json({ success: true, message: "Message sent" });
 });
 
