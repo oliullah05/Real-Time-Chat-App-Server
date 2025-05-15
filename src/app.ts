@@ -26,8 +26,9 @@ io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
     socket.on("joinConversations", async (userId: string) => {
-        socket.join(userId)
+      
         try {
+              socket.join(userId); 
             // Join all rooms (conversationId) for this user
             const userConversations = await prisma.conversationUsers.findMany({
                 where: { userId },
@@ -80,6 +81,7 @@ io.on("connection", (socket) => {
 
 
     socket.on("userDisconnected", async (userId: string) => {
+        console.log("User manually disconnected:", userId);
         // Optionally mark user inactive
         // await prisma.user.update({
         //   where: { id: userId },
