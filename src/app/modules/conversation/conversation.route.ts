@@ -19,6 +19,8 @@ router.post("/updateConversationThenSlientlyCreateMessage", auth("user","admin")
 validateRequest(ConversationValidations.updateConversationThenSlientlyCreateMessage), 
 ConversationControllers.updateConversationThenSlientlyCreateMessage);
 
+router.get("/conversationById/:id", auth("user","admin"),
+ConversationControllers.getConversationById);
 
 router.get("/my-conversations", auth("user","admin"),
 ConversationControllers.getMyConversations);

@@ -554,7 +554,43 @@ const updateConversationThenSlientlyCreateMessage = async (payload: {
 
 
 
+const getConversationById = async (conversationId: string, userId: string) => {
+  const conversation = await prisma.conversation.findUniqueOrThrow({
+    where: {
+      id: conversationId
+    },
+    select: {
+      id: true,
+      lastMessage: true,
+      participants: true,
+      isGroup: true,
+      groupName: true,
+      groupPhoto: true,
+      isDeleted: true,
+      conversationsUsers: {
+        include: {
+          user: {
+            select: {
+              profilePhoto: true,
+              name: true,
+              id: true
+            }
+          }
+        }
+      },
+    }
+  })
 
+  if (!conversation.isGroup) {
+    const conversationUsers = conversation.conversationsUsers.filter(user => user.userId !== userId)
+    const receiverProfileId = conversationUsers[0].user.id;
+    const receiverProfilePhoto = conversationUsers[0].user.profilePhoto;
+    const receiverProfileName = conversationUsers[0].user.name;
+    return { ...conversation, receiverProfileId, receiverProfileName, receiverProfilePhoto }
+  }
+
+  return conversation
+}
 
 
 
@@ -645,6 +681,6 @@ export const ConversationServices = {
   createOrUpdateConversationThenSlientlyCreateMessage,
   createGroupConversationThenSlientlyCreateMessage,
   updateConversationThenSlientlyCreateMessage,
-
+getConversationById,
   getMyConversations,
 };

@@ -42,7 +42,19 @@ const updateConversationThenSlientlyCreateMessage = catchAsync(async (req, res) 
 })
 
 
+const getConversationById = catchAsync(async (req, res) => {
 
+    const id = req.user.id as string;
+    const conversationId = req.params.id
+    const result = await ConversationServices.getConversationById(conversationId, id);
+    sendResponse(res, {
+        success: true,
+        message: "Conversation retrieved successfully",
+        statusCode: 200,
+        data: result
+
+    })
+})
 
 
 const getMyConversations = catchAsync(async (req, res) => {
@@ -93,5 +105,6 @@ export const ConversationControllers = {
     createGroupConversationThenSlientlyCreateMessage,
     updateConversationThenSlientlyCreateMessage,
     getMyConversations,
+    getConversationById
 
 }
