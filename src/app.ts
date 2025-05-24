@@ -59,7 +59,12 @@ io.on("connection", (socket) => {
     // Handle message sending
     socket.on("sendMessage", async (data) => {
         const { message, senderId, conversationId, lastMessageType } = data;
-
+console.log({
+            message,
+            senderId,
+            conversationId,
+            lastMessageType,
+        });
         // Save to DB (optional - uncomment)
         // await prisma.message.create({ data: { message, senderId, conversationId, type: lastMessageType } });
 
@@ -73,36 +78,41 @@ io.on("connection", (socket) => {
     });
 
 
-// Handle message sending
-socket.on("sendNewMessage", async (data) => {
-  const {
-    message,
-    senderId,
-    conversationId,
-    lastMessageType,
-    receiverIds,
-    groupPhoto,
-    groupName,
-    isGroup,
-    receiverProfilePhoto,
-    receiverProfileName,
-  } = data;
+    // Handle message sending
+    socket.on("sendNewMessage", async (data) => {
+        const {
+            message,
+            senderId,
+            conversationId,
+            lastMessageType,
+            receiverIds,
+            groupPhoto,
+            groupName,
+            isGroup,
+            receiverProfilePhoto,
+            receiverProfileName,
+            isGroupCreated
+        } = data;
 
-  // Emit to each receiver
-  receiverIds.forEach((id: string) => {
-    socket.to(id).emit("sendNewMessage", {
-      message,
-      senderId,
-      conversationId,
-      lastMessageType,
-      groupPhoto,
-      groupName,
-      isGroup,
-      receiverProfilePhoto,
-      receiverProfileName,
+        if (isGroupCreated===true) {
+             socket.join(conversationId);
+        };
+        console.log({ data });
+        // Emit to each receiver
+        receiverIds.forEach((id: string) => {
+            socket.to(id).emit("sendNewMessage", {
+                message,
+                senderId,
+                conversationId,
+                lastMessageType,
+                groupPhoto,
+                groupName,
+                isGroup,
+                receiverProfilePhoto,
+                receiverProfileName,
+            });
+        });
     });
-  });
-});
 
 
 
