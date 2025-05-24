@@ -23,15 +23,6 @@ ConversationControllers.updateConversationThenSlientlyCreateMessage);
 router.get("/my-conversations", auth("user","admin"),
 ConversationControllers.getMyConversations);
 
-router.get("/conversationById/:id", auth("user","admin"),
-ConversationControllers.getConversationById);
-
-router.get("/conversationByParticipants", auth("user","admin"),
-ConversationControllers.getConversationByParticipants);
-
-router.put("/updateConversationByParticipants", auth("user","admin"),validateRequest(ConversationValidations.updateConversation),
-ConversationControllers.updateConversationByParticipants);
-
 
 
 export const ConversationRoutes = router;

@@ -1,10 +1,7 @@
-import { Conversation } from "../../../../prisma/generated/client";
-import { io, sendMessageToUser } from "../../../app";
 import ApiError from "../../errors/apiError";
 // import ApiError from "../../errors/apiError";
 import prisma from "../../shared/prisma";
-import sendResponse from "../../shared/sendResponse";
-import { TPagination, TParticipantUsers } from "./conversation.type";
+import { TPagination } from "./conversation.type";
 
 const createOrUpdateConversationThenSlientlyCreateMessage = async (payload: {
   lastMessage: string;
@@ -638,116 +635,6 @@ const getMyConversations = async (pagination: TPagination, id: string) => {
 
 
 
-const getConversationById = async (conversationId: string, userId: string) => {
-  const conversation = await prisma.conversation.findUniqueOrThrow({
-    where: {
-      id: conversationId
-    },
-    select: {
-      id: true,
-      lastMessage: true,
-      participants: true,
-      isGroup: true,
-      groupName: true,
-      groupPhoto: true,
-      isDeleted: true,
-      conversationsUsers: {
-        include: {
-          user: {
-            select: {
-              profilePhoto: true,
-              name: true,
-              id: true
-            }
-          }
-        }
-      },
-    }
-  })
-
-  if (!conversation.isGroup) {
-    const conversationUsers = conversation.conversationsUsers.filter(user => user.userId !== userId)
-    const receiverProfileId = conversationUsers[0].user.id;
-    const receiverProfilePhoto = conversationUsers[0].user.profilePhoto;
-    const receiverProfileName = conversationUsers[0].user.name;
-    return { ...conversation, receiverProfileId, receiverProfileName, receiverProfilePhoto }
-  }
-
-  return conversation
-}
-
-const getConversationByParticipants = async (participants: string, userId: string) => {
-
-  // sort participants
-
-  const participantsArray = participants.split('/');
-  const sortedParticipantsArray = participantsArray.sort();
-  const SortedParticipants = sortedParticipantsArray.join('/');
-
-  console.log(SortedParticipants);
-  const conversation = await prisma.conversation.findFirstOrThrow({
-    where: {
-      participants: SortedParticipants
-    },
-    select: {
-      id: true,
-      lastMessage: true,
-      participants: true,
-      isGroup: true,
-      groupName: true,
-      groupPhoto: true,
-      isDeleted: true,
-      conversationsUsers: {
-        include: {
-          user: {
-            select: {
-              profilePhoto: true,
-              name: true,
-              id: true
-            }
-          }
-        }
-      },
-    }
-  })
-
-  if (!conversation.isGroup) {
-    const conversationUsers = conversation.conversationsUsers.filter(user => user.userId !== userId)
-    const receiverProfileId = conversationUsers[0].user.id;
-    const receiverProfilePhoto = conversationUsers[0].user.profilePhoto;
-    const receiverProfileName = conversationUsers[0].user.name;
-    return { ...conversation, receiverProfileId, receiverProfileName, receiverProfilePhoto }
-  }
-
-  return conversation
-}
-
-
-
-const updateConversationByParticipants = async (participants: string, payload: Partial<Conversation>) => {
-  // sort participants
-
-  const participantsArray = participants.split('/');
-  const sortedParticipantsArray = participantsArray.sort();
-  const SortedParticipants = sortedParticipantsArray.join('/');
-
-  const conversation = await prisma.conversation.findFirstOrThrow({
-    where: {
-      participants: SortedParticipants
-    }
-  })
-
-  const result = await prisma.conversation.update({
-    where: {
-      id: conversation.id,
-      isDeleted: false
-    },
-    data: payload
-
-  })
-  return result
-}
-
 
 
 
@@ -760,7 +647,4 @@ export const ConversationServices = {
   updateConversationThenSlientlyCreateMessage,
 
   getMyConversations,
-  getConversationById,
-  updateConversationByParticipants,
-  getConversationByParticipants
 };

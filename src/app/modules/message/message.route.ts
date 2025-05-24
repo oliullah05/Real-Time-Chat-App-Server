@@ -7,10 +7,7 @@ import auth from "../../middlewars/auth";
 
 const router = express.Router();
 
-router.post("/create-message", auth("user","admin"),
-validateRequest(MessageValiditons.createMessage),
-MessageControllers.createMessage
-);
+
 
 router.get("/conversationId/:conversationId",auth("user","admin"),
 MessageControllers.getMessagesByConversationId

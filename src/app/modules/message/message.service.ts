@@ -1,43 +1,9 @@
 
-import { Message } from "../../../../prisma/generated/client";
-import { io } from "../../../app";
 import ApiError from "../../errors/apiError";
 import prisma from "../../shared/prisma";
 import { TPagination } from "../conversation/conversation.type";
 
-const createMessage = async (payload: Message, userId: string) => {
 
-  payload.senderId = userId
-  const isSender = await prisma.user.findUnique({
-    where: {
-      id: userId,
-      isDeleted: false
-    }
-  })
-  if (!isSender) {
-    throw new ApiError(404, "Sender not found")
-  }
-
-
-
-  const isConversation = await prisma.conversation.findUnique({
-    where: {
-      id: payload.conversationId,
-      isDeleted: false
-    }
-  })
-
-  if (!isConversation) {
-    throw new ApiError(404, "Conversation not found")
-  }
-  const result = await prisma.message.create({
-    data: payload
-  })
-
-
-
-  return result;
-}
 
 
 const getMessagesByConversationId = async (pagination: TPagination, conversationId: string, userId: string) => {
@@ -99,6 +65,5 @@ const getMessagesByConversationId = async (pagination: TPagination, conversation
 
 
 export const MessageServices = {
-  createMessage,
   getMessagesByConversationId
 }

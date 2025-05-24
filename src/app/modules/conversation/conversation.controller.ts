@@ -1,10 +1,7 @@
-import { Conversation } from "../../../../prisma/generated/client";
-import { io } from "../../../app";
 import catchAsync from "../../shared/catchAsync";
 import pick from "../../shared/pick";
 import sendResponse from "../../shared/sendResponse";
 import { ConversationServices } from "./conversation.service";
-import { TParticipantUsers } from "./conversation.type";
 
 const createOrUpdateConversationThenSlientlyCreateMessage = catchAsync(async (req, res) => {
     const userId = req.user.id;
@@ -84,49 +81,10 @@ const getMyConversations = catchAsync(async (req, res) => {
 
 
 
-const getConversationById = catchAsync(async (req, res) => {
-
-    const id = req.user.id as string;
-    const conversationId = req.params.id
-    const result = await ConversationServices.getConversationById(conversationId, id);
-    sendResponse(res, {
-        success: true,
-        message: "Conversation retrieved successfully",
-        statusCode: 200,
-        data: result
-
-    })
-})
 
 
-const getConversationByParticipants = catchAsync(async (req, res) => {
-
-    const id = req.user.id as string;
-    const participants = req.query.participants as string
-    const result = await ConversationServices.getConversationByParticipants(participants, id);
-    sendResponse(res, {
-        success: true,
-        message: "Conversation retrieved successfully",
-        statusCode: 200,
-        data: result
-
-    })
-})
 
 
-const updateConversationByParticipants = catchAsync(async (req, res) => {
-
-    const participants = req.query.participants as string;
-    const updatedData = pick(req.body, ["lastMessage", "groupPhoto", "groupName", "isGroup", "participants"])
-    const result = await ConversationServices.updateConversationByParticipants(participants, updatedData);
-    sendResponse(res, {
-        success: true,
-        message: "Conversation Update successfully",
-        statusCode: 200,
-        data: result
-
-    })
-})
 
 
 
@@ -135,8 +93,5 @@ export const ConversationControllers = {
     createGroupConversationThenSlientlyCreateMessage,
     updateConversationThenSlientlyCreateMessage,
     getMyConversations,
-    getConversationById,
-    updateConversationByParticipants,
-    getConversationByParticipants
 
 }
