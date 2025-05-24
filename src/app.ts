@@ -56,10 +56,53 @@ io.on("connection", (socket) => {
         }
     });
 
+
+
+    // Handle message sending
+    socket.on("sendNewMessage", async (data) => {
+        const {
+            message,
+            senderId,
+            conversationId,
+            lastMessageType,
+            receiverIds,
+            groupPhoto,
+            groupName,
+            isGroup,
+            receiverProfilePhoto,
+            receiverProfileName,
+        } = data;
+
+        socket.join(conversationId)
+        // Emit to each receiver
+        receiverIds.forEach((id: string) => {
+            socket.to(id).emit("sendNewMessage", {
+                message,
+                senderId,
+                conversationId,
+                lastMessageType,
+                groupPhoto,
+                groupName,
+                isGroup,
+                receiverProfilePhoto,
+                receiverProfileName,
+            });
+            socket.to(id).emit("joinIntoRoom", conversationId);
+        });
+    });
+
+
+    socket.on("joinRoom", (roomId) => {
+        socket.join(roomId);
+        console.log(`User ${socket.id} joined room ${roomId}`);
+    });
+
+
+
     // Handle message sending
     socket.on("sendMessage", async (data) => {
         const { message, senderId, conversationId, lastMessageType } = data;
-console.log({
+        console.log({
             message,
             senderId,
             conversationId,
@@ -78,41 +121,6 @@ console.log({
     });
 
 
-    // Handle message sending
-    socket.on("sendNewMessage", async (data) => {
-        const {
-            message,
-            senderId,
-            conversationId,
-            lastMessageType,
-            receiverIds,
-            groupPhoto,
-            groupName,
-            isGroup,
-            receiverProfilePhoto,
-            receiverProfileName,
-            isGroupCreated
-        } = data;
-
-        if (isGroupCreated===true) {
-             socket.join(conversationId);
-        };
-        console.log({ data });
-        // Emit to each receiver
-        receiverIds.forEach((id: string) => {
-            socket.to(id).emit("sendNewMessage", {
-                message,
-                senderId,
-                conversationId,
-                lastMessageType,
-                groupPhoto,
-                groupName,
-                isGroup,
-                receiverProfilePhoto,
-                receiverProfileName,
-            });
-        });
-    });
 
 
 
