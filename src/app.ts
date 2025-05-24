@@ -13,8 +13,8 @@ const server = createServer(app);
 // Socket.io setup with CORS
 export const io = new Server(server, {
     cors: {
-        origin: "*", 
-    methods: ["GET", "POST"],
+        origin: "*",
+        methods: ["GET", "POST"],
         credentials: true
     }
 });
@@ -26,9 +26,9 @@ io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
     socket.on("joinConversations", async (userId: string) => {
-      
+
         try {
-              socket.join(userId); 
+            socket.join(userId);
             // Join all rooms (conversationId) for this user
             const userConversations = await prisma.conversationUsers.findMany({
                 where: { userId },
@@ -73,9 +73,42 @@ io.on("connection", (socket) => {
     });
 
 
+// Handle message sending
+socket.on("sendNewMessage", async (data) => {
+  const {
+    message,
+    senderId,
+    conversationId,
+    lastMessageType,
+    receiverIds,
+    groupPhoto,
+    groupName,
+    isGroup,
+    receiverProfilePhoto,
+    receiverProfileName,
+  } = data;
+
+  // Emit to each receiver
+  receiverIds.forEach((id: string) => {
+    socket.to(id).emit("sendNewMessage", {
+      message,
+      senderId,
+      conversationId,
+      lastMessageType,
+      groupPhoto,
+      groupName,
+      isGroup,
+      receiverProfilePhoto,
+      receiverProfileName,
+    });
+  });
+});
+
+
+
     // Handle typing event
-    socket.on("typing", ({ conversationId, senderId,message,  typing }) => {
-        socket.to(conversationId).emit("typing", { senderId, conversationId,message,typing });
+    socket.on("typing", ({ conversationId, senderId, message, typing }) => {
+        socket.to(conversationId).emit("typing", { senderId, conversationId, message, typing });
     });
 
 
